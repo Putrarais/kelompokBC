@@ -1,0 +1,352 @@
+/* ==========================================================================
+   global.css — Stylesheet dashboard dApp SupplyChainKopi / Hipelem
+   Modul Praktikum 11-12 (GABUNGAN): Menulis & Event Smart Contract
+   Tema: kopi modern — hijau tua + krem + amber.
+   File ini standalone: cukup di-link dari index.html, tanpa dependensi lain.
+   <link rel="stylesheet" href="global.css">
+   ========================================================================== */
+
+/* ---------- Variabel tema ---------- */
+:root {
+  --hijau-tua: #14532d;
+  --hijau: #1b4332;
+  --hijau-muda: #2d6a4f;
+  --hijau-pucat: #d8f3dc;
+  --krem: #faf6ef;
+  --krem-gelap: #f3ead8;
+  --amber: #d97706;
+  --amber-terang: #fbbf24;
+  --amber-tua: #92400e;
+  --teks: #1f2937;
+  --teks-redup: #6b7280;
+  --garis: #e5ddcb;
+  --putih: #ffffff;
+  --merah: #b91c1c;
+  --merah-pucat: #fee2e2;
+  --biru: #1d4ed8;
+  --biru-pucat: #dbeafe;
+  --ungu: #6d28d9;
+  --ungu-pucat: #ede9fe;
+  --radius: 12px;
+  --bayangan: 0 2px 10px rgba(20, 83, 45, 0.10);
+}
+
+/* ---------- Reset ringan & dasar ---------- */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--teks);
+  background: var(--krem);
+}
+
+header {
+  background: linear-gradient(135deg, var(--hijau) 0%, var(--hijau-tua) 100%);
+  color: var(--putih);
+  padding: 28px 20px 22px;
+  text-align: center;
+}
+
+header h1 {
+  margin: 0 0 6px;
+  font-size: 1.9rem;
+  letter-spacing: 0.3px;
+}
+
+header .subtitle {
+  margin: 0;
+  color: var(--hijau-pucat);
+  font-size: 0.98rem;
+}
+
+/* ---------- Menu navigasi (sticky) ---------- */
+.menu {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 6px;
+  background: var(--hijau);
+  padding: 10px 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+.menu a {
+  color: var(--amber-terang);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.92rem;
+  padding: 6px 12px;
+  border-radius: 999px;
+}
+
+.menu a:hover {
+  background: var(--hijau-muda);
+  color: var(--putih);
+}
+
+/* Judul seksi tidak tertutup menu saat lompat lewat anchor. */
+section {
+  scroll-margin-top: 70px;
+}
+
+main {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 20px 16px 48px;
+}
+
+footer {
+  text-align: center;
+  color: var(--teks-redup);
+  font-size: 0.85rem;
+  padding: 18px 16px 28px;
+}
+
+/* ---------- Kartu (satu seksi = satu kartu) ---------- */
+.card {
+  background: var(--putih);
+  border: 1px solid var(--garis);
+  border-radius: var(--radius);
+  box-shadow: var(--bayangan);
+  padding: 18px 20px;
+  margin-bottom: 18px;
+}
+
+.card h2 {
+  margin: 0 0 12px;
+  font-size: 1.2rem;
+  color: var(--hijau);
+  border-bottom: 2px solid var(--krem-gelap);
+  padding-bottom: 8px;
+}
+
+.card p {
+  margin: 8px 0;
+}
+
+.card small {
+  color: var(--teks-redup);
+}
+
+/* ---------- Form: input, select, tombol ---------- */
+label {
+  display: block;
+  font-weight: 600;
+  margin: 10px 0 4px;
+  color: var(--hijau);
+}
+
+input,
+select {
+  width: 100%;
+  padding: 10px 12px;
+  margin: 4px 0 10px;
+  font: inherit;
+  color: var(--teks);
+  background: var(--krem);
+  border: 1px solid var(--garis);
+  border-radius: 8px;
+}
+
+input:focus,
+select:focus {
+  outline: 2px solid var(--hijau-muda);
+  outline-offset: 1px;
+  background: var(--putih);
+}
+
+button {
+  font: inherit;
+  font-weight: 600;
+  color: var(--putih);
+  background: var(--hijau);
+  border: none;
+  border-radius: 8px;
+  padding: 10px 18px;
+  margin: 6px 6px 6px 0;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--hijau-muda);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ---------- Kartu batch / film ---------- */
+.kartu {
+  background: var(--krem);
+  border: 1px solid var(--garis);
+  border-left: 5px solid var(--hijau-muda);
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin: 10px 0;
+}
+
+.kartu strong {
+  color: var(--hijau);
+}
+
+/* ---------- Badge status ---------- */
+.badge {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.badge-panen {
+  background: var(--hijau-pucat);
+  color: var(--hijau-tua);
+}
+
+.badge-diproses {
+  background: #fef3c7;
+  color: var(--amber-tua);
+}
+
+.badge-dikirim {
+  background: var(--biru-pucat);
+  color: var(--biru);
+}
+
+.badge-diterima {
+  background: var(--ungu-pucat);
+  color: var(--ungu);
+}
+
+/* ---------- Feed event ---------- */
+#elFeed {
+  margin-top: 12px;
+}
+
+#elFeed .item {
+  background: var(--krem);
+  border: 1px solid var(--garis);
+  border-left: 5px solid var(--amber);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin: 8px 0;
+  font-size: 0.95rem;
+}
+
+#elFeed .item small {
+  color: var(--teks-redup);
+}
+
+#elFeed .feed-judul {
+  font-weight: 700;
+  color: var(--hijau);
+  margin-bottom: 4px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+#elFeed .feed-meta {
+  font-size: 0.85rem;
+  color: var(--teks-redup);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Status transaksi: signing -> pending -> confirmed / gagal ---------- */
+.tx {
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin: 10px 0;
+  font-weight: 600;
+  background: var(--krem-gelap);
+  border: 1px solid var(--garis);
+  word-break: break-word;
+}
+
+.tx-signing {
+  background: #fef3c7;
+  border-color: var(--amber);
+  color: var(--amber-tua);
+}
+
+.tx-pending {
+  background: var(--biru-pucat);
+  border-color: var(--biru);
+  color: var(--biru);
+}
+
+.tx-confirmed {
+  background: var(--hijau-pucat);
+  border-color: var(--hijau-muda);
+  color: var(--hijau-tua);
+}
+
+.tx-gagal {
+  background: var(--merah-pucat);
+  border-color: var(--merah);
+  color: var(--merah);
+}
+
+/* ---------- Tabel ---------- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0;
+  font-size: 0.95rem;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--garis);
+}
+
+th {
+  background: var(--hijau);
+  color: var(--putih);
+}
+
+tr:nth-child(even) td {
+  background: var(--krem);
+}
+
+/* ---------- Responsif ---------- */
+@media (max-width: 600px) {
+  header h1 {
+    font-size: 1.45rem;
+  }
+
+  main {
+    padding: 14px 10px 36px;
+  }
+
+  .card {
+    padding: 14px;
+  }
+
+  button {
+    width: 100%;
+    margin: 6px 0;
+  }
+}

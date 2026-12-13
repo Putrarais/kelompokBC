@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Hipelem — Menulis, Event &amp; Dokumen</title>
+  <link rel="stylesheet" href="global.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.7.0/ethers.umd.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Dashboard Hipelem</h1>
+    <p class="subtitle">Baca (P10) &middot; Tulis (P11) &middot; Event (P12) &middot; Dokumen IPFS (P14) &middot; Sepolia (P15) &mdash; Registri Film Blockchain</p>
+  </header>
+
+  <nav class="menu">
+    <a href="#seksi-wallet">Wallet</a>
+    <a href="#seksi-data">Data Film</a>
+    <a href="#seksi-tambah">Tambah Film</a>
+    <a href="#seksi-update">Update Film</a>
+    <a href="#seksi-status">Status Film</a>
+    <a href="#seksi-transfer">Transfer</a>
+    <a href="#seksi-feed">Live Feed</a>
+    <a href="#seksi-dokumen">Dokumen</a>
+  </nav>
+
+  <main>
+    <!-- ===== Wallet ===== -->
+    <section class="card" id="seksi-wallet">
+      <h2>Connect Wallet</h2>
+      <button id="btnConnect" type="button">Hubungkan ke MetaMask</button>
+      <p>alamat dompet : <span id="address">-</span></p>
+      <p>saldo : <span id="saldo">-</span></p>
+    </section>
+
+    <!-- ===== Baca Data ===== -->
+    <section class="card" id="seksi-data">
+      <h2>Informasi Kontrak</h2>
+      <p>Jaringan: <strong id="jaringan">-</strong></p>
+      <p>Alamat Kontrak: <code id="kontrakInfo">-</code></p>
+      <p>Total Film Terdaftar: <span id="jumlah">-</span></p>
+      <button id="btnRefresh" type="button">Refresh Data</button>
+      <h3>Daftar Semua Film</h3>
+      <div id="daftar">Belum ada film yang terdaftar.</div>
+    </section>
+
+    <!-- ===== Tambah Data Film ===== -->
+    <section class="card" id="seksi-tambah">
+      <h2>Tambah Data Film</h2>
+      <label for="judulFilm">Judul (_judul)</label>
+      <input id="judulFilm" placeholder="Judul film">
+
+      <label for="sutradaraFilm">Sutradara (_sutradara)</label>
+      <input id="sutradaraFilm" placeholder="Nama sutradara">
+
+      <label for="durasiMenit">Durasi Menit (_durasiMenit)</label>
+      <input id="durasiMenit" type="number" min="1" placeholder="Contoh: 120">
+
+      <label for="sinopsisFilm">Sinopsis (_sinopsis)</label>
+      <input id="sinopsisFilm" placeholder="Ringkasan sinopsis film">
+
+      <label for="genreFilm">Genre (_genre)</label>
+      <select id="genreFilm">
+        <option value="0">Action</option>
+        <option value="1">Comedy</option>
+        <option value="2">Drama</option>
+        <option value="3">Horror</option>
+        <option value="4">Romance</option>
+        <option value="5">SciFi</option>
+        <option value="6">Thriller</option>
+        <option value="7">Documentary</option>
+      </select>
+
+      <button id="btnTambah" type="button">Tambah Film</button>
+      <p id="elTambah" class="tx">Belum ada data film ditambahkan.</p>
+    </section>
+
+    <!-- ===== Update Data Film ===== -->
+    <section class="card" id="seksi-update">
+      <h2>Update Data Film</h2>
+      <label for="idUpdateFilm">ID Film</label>
+      <input id="idUpdateFilm" type="number" min="1" placeholder="Contoh: 1">
+
+      <label for="updateJudul">Judul Baru</label>
+      <input id="updateJudul" placeholder="Judul film baru">
+
+      <label for="updateSutradara">Sutradara Baru</label>
+      <input id="updateSutradara" placeholder="Nama sutradara baru">
+
+      <label for="updateDurasi">Durasi Menit Baru</label>
+      <input id="updateDurasi" type="number" min="1" placeholder="Contoh: 135">
+
+      <label for="updateSinopsis">Sinopsis Baru</label>
+      <input id="updateSinopsis" placeholder="Sinopsis film baru">
+
+      <label for="updateGenre">Genre Baru</label>
+      <select id="updateGenre">
+        <option value="0">Action</option>
+        <option value="1">Comedy</option>
+        <option value="2">Drama</option>
+        <option value="3">Horror</option>
+        <option value="4">Romance</option>
+        <option value="5">SciFi</option>
+        <option value="6">Thriller</option>
+        <option value="7">Documentary</option>
+      </select>
+
+      <button id="btnUpdate" type="button">Update Data Film</button>
+      <p id="elUpdate" class="tx">Belum ada update data.</p>
+    </section>
+
+    <!-- ===== Status Film ===== -->
+    <section class="card" id="seksi-status">
+      <h2>Ubah Status Film</h2>
+      <label for="pilihStatusBatch">Batch</label>
+      <select id="pilihStatusBatch"></select>
+
+      <label for="statusFilm">Status</label>
+      <select id="statusFilm">
+        <option value="0">Belum Tayang</option>
+        <option value="1">Segera Tayang</option>
+        <option value="2">Sedang Tayang</option>
+      </select>
+
+      <button id="btnStatus" type="button">Update Status Film</button>
+      <p id="elStatusTx" class="tx">Belum ada perubahan status film.</p>
+    </section>
+
+    <!-- ===== Transfer Kepemilikan ===== -->
+    <section class="card" id="seksi-transfer">
+      <h2>Transfer Kepemilikan</h2>
+      <label for="pilihTransferBatch">Batch</label>
+      <select id="pilihTransferBatch"></select>
+
+      <label for="penerimaBaru">Alamat dompet penerima</label>
+      <input id="penerimaBaru" placeholder="Alamat dompet penerima (0x...)">
+
+      <button id="btnTransfer" type="button">Transfer Kepemilikan</button>
+      <p id="elTransfer" class="tx">Belum ada transfer.</p>
+    </section>
+
+    <!-- ===== Live Feed Event ===== -->
+    <section class="card" id="seksi-feed">
+      <h2>Live Feed Event</h2>
+      <label for="pilihFeedBatch">Tampilkan feed batch</label>
+      <select id="pilihFeedBatch">
+        <option value="">Semua batch</option>
+      </select>
+      <button id="btnFilterFeed" type="button">Tampilkan Feed Batch Ini</button>
+      <div id="elFeed"></div>
+    </section>
+
+    <!-- ===== Praktikum 14: Dokumen Film (IPFS) ===== -->
+    <section class="card" id="seksi-dokumen">
+      <h2>Dokumen Film (IPFS)</h2>
+      <label for="pilihDokumenBatch">Film</label>
+      <select id="pilihDokumenBatch"></select>
+
+      <label for="inputCid">CID IPFS</label>
+      <input id="inputCid" placeholder="Salin CID dari Pinata, contoh: bafybei... atau Qm..." autocomplete="off">
+
+      <button id="btnSimpanDokumen" type="button">Simpan CID On-Chain</button>
+      <p id="elSimpanDokumen" class="tx">Belum ada CID disimpan.</p>
+
+      <button id="btnMuatDokumen" type="button">Tampilkan Dokumen</button>
+      <div id="dokumen"><p>Belum ada dokumen untuk film ini.</p></div>
+      <p><small>Dokumen diunggah ke IPFS (Pinata, jaringan <strong>Public</strong>); yang disimpan on-chain hanya CID-nya lewat simpanDokumen. Link selalu berasal dari CID on-chain, bukan hardcode. IPFS bersifat publik: jangan unggah dokumen rahasia tanpa enkripsi.</small></p>
+    </section>
+  </main>
+
+  <footer>
+    Modul Praktikum 11&ndash;15 &middot; Teknologi &amp; Rekayasa Blockchain &middot; UIN Siber Syekh Nurjati Cirebon
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
