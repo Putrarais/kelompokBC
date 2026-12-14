@@ -26,8 +26,8 @@ const JARINGAN = {
   // [LOKAL-SELESAI]
   11155111: {
     nama: "Sepolia",
-    alamat: "", // ISI: alamat contract hasil `npx hardhat run scripts/deploy.js --network sepolia`
-    blokAwal: 0, // ISI: blok deploy (dicetak skrip deploy) agar histori feed tidak dibaca dari blok 0
+    alamat: "0x02ebd036e4b62D2F6222294C1e600e1729e9b8F8", // ISI: alamat contract hasil `npx hardhat run scripts/deploy.js --network sepolia`
+    blokAwal: 12329226, // ISI: blok deploy (dicetak skrip deploy) agar histori feed tidak dibaca dari blok 0
     explorer: "https://sepolia.etherscan.io",
   },
 };

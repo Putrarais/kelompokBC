@@ -5,7 +5,7 @@
 2. jika belum tersedia maka install di https://nodejs.org/en/download
 3. bukti node js dan npm
 
-![<img src = "image.png" width=50%/>](photo/image.png)
+![alt text](../photo/image.png)
 
 4. membuat dApps
 5. cd ptmn9/dApps
@@ -16,7 +16,12 @@ npm install --save-dev hardhat
 8. menjalankan hardhat (npx hardhat --init)
 9. unduh dan tempatkan file smart contract yang dibuat dari remix.id ke foldercontracts
 10. compile projek dApps dengan perintah (npx hardhat compile)
-![!\[alt text\](image-1.png)](photo/image-1.png)
-
+![alt text](../photo/image-1.png)
 11. menjalankan node untuk mendapatkan aktor dan addres(npx hardhat node)
-![alt text](<photo/image copy.png>)
+![alt text](<../photo/image copy.png>)
+
+12. menjalankan npx serve
+![alt text](<../photo/image copy 4.png>)
+
+13. membuka tambpilan serve awal
+![alt text](<../photo/image copy 5.png>)

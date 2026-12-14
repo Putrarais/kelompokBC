@@ -1,0 +1,9 @@
+{
+  "jaringan": "Sepolia",
+  "chainId": 11155111,
+  "alamat": "0x02ebd036e4b62D2F6222294C1e600e1729e9b8F8",
+  "txDeploy": "0x12ffcd3d1731db895e1b15a5999c04ed9e08ab0f73f65e20eccb01788bfd8a63",
+  "blokDeploy": 12329226,
+  "deployer": "0x077261b4d8d2eCcCE927Eb6DF84392DE43cb9ebc",
+  "waktu": "2026-12-13T13:06:03.740Z"
+}
